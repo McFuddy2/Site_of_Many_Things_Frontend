@@ -22,6 +22,8 @@ import './17notificationModal.css';
 import AdSlot from './components/AdSlot';
 import ToolPageFooter from './components/ToolPageFooter';
 import EmailSignup from './components/EmailSignup';
+import { KofiAskContent } from './components/KofiAskCard';
+import { claimKofiAsk, requestKofiAsk } from './utils/kofiAsk';
 import { setMetaDescription, setCanonical } from "./utils/seo";
 import { createSession, getSession, sessionWsUrl } from './API/initiative/sessions';
 import {
@@ -91,6 +93,7 @@ export default function MainCode() {
   const [isSessionLoading, setIsSessionLoading] = useState(false);
   const [shareCopied, setShareCopied] = useState(false);
   const [sessionEnded, setSessionEnded] = useState(false);
+  const [showEndedKofiAsk, setShowEndedKofiAsk] = useState(false);
   // null when there is no session, 'connected' while the socket is live,
   // 'reconnecting' while it is being re-established after an unexpected drop.
   const [sessionConnection, setSessionConnection] = useState(null);
@@ -1238,6 +1241,7 @@ export default function MainCode() {
           // The host ended it on purpose -- stop trying to reconnect.
           closeSessionSocket();
           setSessionEnded(true);
+          setShowEndedKofiAsk(claimKofiAsk('tracker_session_end'));
         }
       } catch {}
     };
@@ -1340,6 +1344,8 @@ export default function MainCode() {
     }
   };
 
+  const hideEndedKofiAsk = () => setShowEndedKofiAsk(false);
+
   const handleEndSession = () => {
     localStorage.removeItem('session_hosting_code');
     if (wsRef.current?.readyState === WebSocket.OPEN) {
@@ -1348,6 +1354,7 @@ export default function MainCode() {
     closeSessionSocket();
     setSessionMode(null);
     setActiveSessionCode('');
+    requestKofiAsk('tracker_session_end');
   };
 
   const handleLeaveSession = () => {
@@ -1369,6 +1376,7 @@ export default function MainCode() {
       } catch {}
       localStorage.removeItem('initiative_own_data');
     }
+    requestKofiAsk('tracker_session_end');
   };
 
   const handleSettingsSubmit = (e) => {
@@ -3078,6 +3086,11 @@ export default function MainCode() {
           <button className="session-ended-refresh-button" onClick={() => { window.location.href = '/initiative'; }}>
             Refresh
           </button>
+          {showEndedKofiAsk && (
+            <div className="kofi-ask-inline">
+              <KofiAskContent placement="tracker_session_end" onClose={hideEndedKofiAsk} />
+            </div>
+          )}
         </div>
       </div>
     )}

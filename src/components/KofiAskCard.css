@@ -1,0 +1,125 @@
+/* Above the tracker's Settings modal, which is still open when a host ends a session. */
+.kofi-ask-region {
+	position: fixed;
+	right: 20px;
+	bottom: 20px;
+	z-index: 41000;
+	width: 340px;
+	max-width: calc(100vw - 24px);
+	pointer-events: none;
+}
+
+.kofi-ask-card {
+	position: relative;
+	box-sizing: border-box;
+	padding: 18px 20px;
+	border: 1px solid var(--golden-highlight);
+	border-radius: 12px;
+	background: #fbf6ff;
+	color: var(--dark-purple-text);
+	box-shadow: 0 6px 24px rgba(65, 42, 133, 0.35), 0 0 18px rgba(224, 166, 58, 0.35);
+	text-align: left;
+	pointer-events: auto;
+}
+
+.kofi-ask-heading {
+	margin: 0 32px 6px 0;
+	font-size: 1.1rem;
+	font-weight: 700;
+	line-height: 1.4;
+}
+
+.kofi-ask-body {
+	margin: 0 0 14px;
+	font-size: 0.85rem;
+	line-height: 1.6;
+}
+
+.kofi-ask-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+}
+
+.kofi-ask-support,
+.kofi-ask-not-now {
+	display: inline-flex;
+	align-items: center;
+	min-height: 40px;
+	padding: 0 14px;
+	border-radius: 8px;
+	font-family: inherit;
+	font-size: 0.85rem;
+	cursor: pointer;
+}
+
+.kofi-ask-support {
+	background: var(--dark-purple-text);
+	color: #fff;
+	text-decoration: none;
+}
+
+.kofi-ask-support:hover {
+	box-shadow: 0 0 10px var(--golden-highlight);
+	color: #fff;
+}
+
+.kofi-ask-not-now {
+	border: none;
+	background: transparent;
+	color: var(--dark-purple-text);
+}
+
+.kofi-ask-not-now:hover {
+	text-decoration: underline;
+}
+
+.kofi-ask-close {
+	position: absolute;
+	top: 8px;
+	right: 8px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border: none;
+	border-radius: 6px;
+	background: transparent;
+	color: var(--dark-purple-text);
+	cursor: pointer;
+}
+
+.kofi-ask-support:focus-visible,
+.kofi-ask-not-now:focus-visible,
+.kofi-ask-close:focus-visible {
+	outline: 2px solid var(--golden-highlight);
+	outline-offset: 2px;
+}
+
+@media screen and (max-width: 599px) {
+	.kofi-ask-region {
+		right: 12px;
+		bottom: 12px;
+		left: 12px;
+		width: auto;
+	}
+}
+
+/* The same ask, placed inside the tracker's "host ended the session" modal. */
+.kofi-ask-inline {
+	position: relative;
+	margin-top: 24px;
+	padding-top: 20px;
+	border-top: 1px solid var(--golden-highlight);
+	color: var(--dark-purple-text);
+}
+
+.kofi-ask-inline .kofi-ask-heading {
+	margin: 0 32px 6px;
+}
+
+.kofi-ask-inline .kofi-ask-actions {
+	justify-content: center;
+}

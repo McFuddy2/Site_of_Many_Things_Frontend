@@ -13,6 +13,7 @@ import ToolPageFooter from "../components/ToolPageFooter";
 import { setMetaDescription, setCanonical } from "../utils/seo";
 import { getSavedSpellbooks, saveSpellbook, addSpellsToSpellbook, getSpellbookLimit } from "../utils/spellbookStorage";
 import { getStoredSpellRatings, saveSpellRating } from "../utils/spellRatingStorage";
+import { requestKofiAsk } from "../utils/kofiAsk";
 import { subscribeToStorage } from "../storage";
 import { useAuth } from "../auth/AuthContext";
 import { hasFeature } from "../config/tiers";
@@ -1831,6 +1832,7 @@ export default function SpellSearchPage() {
 		setSelectedSpells(new Map());
 		handleCloseSaveSpellbookModal();
 		navigate("/library", { state: { openSpellbookId: spellbookId } });
+		requestKofiAsk("spellbook_save");
 	};
 
 	const handleSaveNewSpellbook = async () => {
@@ -1866,6 +1868,7 @@ export default function SpellSearchPage() {
 		setSelectedSpells(new Map());
 		handleCloseSaveSpellbookModal();
 		navigate("/library");
+		requestKofiAsk("spellbook_save");
 	};
 
 	useEffect(() => {
