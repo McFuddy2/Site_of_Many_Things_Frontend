@@ -4,6 +4,7 @@ import { lazy, Suspense, useState } from "react";
 import Header from "./components/Header";
 import FooterBar from "./components/FooterBar";
 import SideBar from "./components/SideBar";
+import KofiAskCard from "./components/KofiAskCard";
 
 import App from "./App";
 import HomePage from "./pages/HomePage";
@@ -75,6 +76,7 @@ function AppContent() {
       <SideBar isOpen={isSidebarOpen} toggleSidebar={toggleSidebar} />
       <AccountDataSync />
       <SessionExpiredNotice />
+      <KofiAskCard />
 
       <main className="page-content">
         <Routes>
