@@ -78,7 +78,7 @@ export default function Header({toggleSidebar}) {
           <img src={bugIcon} alt="Report bug" />
         </a>
         <a
-          href="https://ko-fi.com/siteofmanythings"
+          href="https://ko-fi.com/adorablyaberrant"
           target="_blank"
           rel="noopener noreferrer"
           className="header-support-btn"

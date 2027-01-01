@@ -26,7 +26,7 @@ export default function MobileNavMenu({setShowMobileModalMenu, hasOverLimit}) {
           <div className="mobile-header-menu-section mobile-header-menu-support-section">
             <div className="mobile-header-menu-modal-buttons">
               <a
-                href="https://ko-fi.com/siteofmanythings"
+                href="https://ko-fi.com/adorablyaberrant"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-4 py-2 rounded-md bg-indigo-600 hover:bg-indigo-500 transition mob-menu-button mob-menu-button-kofi"

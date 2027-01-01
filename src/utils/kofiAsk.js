@@ -8,7 +8,7 @@
 //
 // At most one ask per browser visit, across every placement.
 
-export const KOFI_URL = "https://ko-fi.com/siteofmanythings";
+export const KOFI_URL = "https://ko-fi.com/adorablyaberrant";
 
 const SHOWN_KEY = "somt_kofi_prompt_shown";
 

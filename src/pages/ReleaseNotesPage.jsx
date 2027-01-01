@@ -62,7 +62,7 @@ export default function ReleaseNotesPage() {
           </Link>.
         </li>
         <li>
-          <a href="https://ko-fi.com/siteofmanythings" target="_blank" rel="noopener noreferrer">Ko-fi supporter</a> callouts added across the tools.
+          <a href="https://ko-fi.com/adorablyaberrant" target="_blank" rel="noopener noreferrer">Ko-fi supporter</a> callouts added across the tools.
         </li>
       </ul>
       <h3 className="section-title">How to help</h3>
@@ -114,7 +114,7 @@ export default function ReleaseNotesPage() {
       <ul className="bullets">
         <li>Articles section design updated to match site branding.</li>
         <li>
-          <a href="https://ko-fi.com/siteofmanythings" target="_blank" rel="noopener noreferrer">Ko-fi supporter</a> callout added to tool pages and the homepage.
+          <a href="https://ko-fi.com/adorablyaberrant" target="_blank" rel="noopener noreferrer">Ko-fi supporter</a> callout added to tool pages and the homepage.
         </li>
         <li>Homepage updated to surface both tools more clearly.</li>
         <li>Second article published: <Link to="/articles/initiative-tracker-whole-table">Why Your Initiative Tracker Should Face the Whole Table, Not Just the DM</Link>.</li>
@@ -180,7 +180,7 @@ export default function ReleaseNotesPage() {
       <h3 className="section-title">Site updates</h3>
       <ul className="bullets">
         <li>
-          <a href="https://ko-fi.com/siteofmanythings" target="_blank" rel="noopener noreferrer">Ko-fi support</a> button added to both tool pages and the site footer.
+          <a href="https://ko-fi.com/adorablyaberrant" target="_blank" rel="noopener noreferrer">Ko-fi support</a> button added to both tool pages and the site footer.
         </li>
         <li>Newsletter signup added to the footer.</li>
         <li>Articles section launched at <Link to="/articles">/articles</Link>.</li>
